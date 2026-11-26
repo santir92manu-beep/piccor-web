@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Piccor Comida & Deli</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  /* Layout: playful deli landing — blue + orange + white, real doodle logo, interactive menu */
+  :root{
+    --bg:#FFFFFF; --bg2:#F3F7FE; --surface:#FFFFFF; --fg:#13203A; --muted:#5B6C88;
+    --blue:#1E63C7; --blue-ink:#123C86; --blue-soft:#E8F0FD;
+    --orange:#F26B2C; --orange-ink:#C64E17; --orange-soft:#FDEBDF;
+    --line:#E3E9F3;
+    --shadow:0 2px 6px rgba(20,50,110,.06),0 16px 40px rgba(20,50,110,.08);
+    --maxw:1080px; --logo-filter:none;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#0B1220; --bg2:#0E1626; --surface:#131E33; --fg:#EAF1FB; --muted:#9DADC8;
+    --blue:#5E9BFF; --blue-ink:#CFE0FF; --blue-soft:#162540;
+    --orange:#FF8A4C; --orange-ink:#FFB183; --orange-soft:#2C1B10;
+    --line:#223049;
+    --shadow:0 2px 6px rgba(0,0,0,.3),0 16px 40px rgba(0,0,0,.4);
+    --logo-filter:brightness(0) invert(1);
+    color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0B1220; --bg2:#0E1626; --surface:#131E33; --fg:#EAF1FB; --muted:#9DADC8;
+    --blue:#5E9BFF; --blue-ink:#CFE0FF; --blue-soft:#162540;
+    --orange:#FF8A4C; --orange-ink:#FFB183; --orange-soft:#2C1B10;
+    --line:#223049;
+    --shadow:0 2px 6px rgba(0,0,0,.3),0 16px 40px rgba(0,0,0,.4);
+    --logo-filter:brightness(0) invert(1);
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,.display{font-family:"Baloo 2",Inter,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0;font-weight:700}
+  p{margin:0}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:var(--maxw);margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+  section{padding-block:clamp(3rem,7vw,5.5rem)}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:1rem;padding:.85rem 1.45rem;border-radius:999px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .14s ease,box-shadow .14s ease;font-family:"Baloo 2",sans-serif}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-orange{background:var(--orange);color:#fff;box-shadow:0 8px 20px rgba(242,107,44,.35)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+  .btn-blue{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(30,99,199,.3)}
+
+  /* NAV */
+  nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--bg)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.6rem}
+  .navlogo{height:46px;width:auto;filter:var(--logo-filter)}
+  .nav-cta{font-family:"Baloo 2";font-weight:700;background:var(--orange);color:#fff;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-size:.95rem}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;color:#EAF2FF;
+    background:radial-gradient(130% 120% at 82% -10%,rgba(242,107,44,.38),transparent 48%),linear-gradient(155deg,var(--blue-ink),var(--blue) 75%);
+    margin-top:calc(-1*env(safe-area-inset-top,0px));
+    padding-top:calc(env(safe-area-inset-top,0px) + 3.5rem);padding-bottom:4rem}
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+  .hero-iso{position:absolute;right:-60px;bottom:-70px;width:min(46vw,430px);opacity:.10;filter:brightness(0) invert(1);z-index:1;pointer-events:none}
+  .hero h1{font-size:clamp(2.4rem,6.4vw,4rem);font-weight:800;color:#fff;letter-spacing:-.01em}
+  .hero h1 .o{color:#FFC9A6}
+  .lede{margin-top:1.1rem;font-size:clamp(1.05rem,2.3vw,1.28rem);max-width:40ch;color:#DCEAFF}
+  .cta-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem}
+  .hb{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:.4rem .8rem;border-radius:999px;font-size:.88rem;font-weight:600}
+  .hero-logo-wrap{display:grid;place-items:center}
+  .hero-logo{width:min(78%,330px);filter:brightness(0) invert(1);animation:bob 5s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+
+  /* MARQUEE */
+  .marquee{background:var(--orange);color:#fff;overflow:hidden;white-space:nowrap;padding-block:.7rem;font-family:"Baloo 2";font-weight:700;letter-spacing:.02em}
+  .marquee .track{display:inline-block;animation:scroll 22s linear infinite}
+  .marquee span{padding:0 1.3rem;font-size:1.02rem}
+  .marquee span::after{content:"•";margin-left:1.3rem;opacity:.6}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* GALERÍA */
+  .gallery .head{margin-inline:auto;text-align:center}
+  .gallery .head p{margin-inline:auto}
+  .stage{position:relative;max-width:760px;margin:2rem auto 0;aspect-ratio:4/3;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);background:var(--blue-soft)}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+  .slide.active{opacity:1;z-index:1}
+  .slide img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .slide.active img{animation:ken 6s ease-out both}
+  @keyframes ken{from{transform:scale(1.09)}to{transform:scale(1)}}
+  .slide .cap{position:absolute;left:0;right:0;bottom:0;padding:2rem 1.3rem .95rem;background:linear-gradient(transparent,rgba(9,18,36,.82));color:#fff;font-family:"Baloo 2",sans-serif;font-weight:600;font-size:1.05rem;z-index:2}
+  .gnav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:none;background:rgba(255,255,255,.88);color:#13203A;font-size:1.4rem;line-height:1;cursor:pointer;z-index:3}
+  .gnav:hover{background:#fff}
+  .gnav.prev{left:12px}.gnav.next{right:12px}
+  .dots{display:flex;gap:.5rem;justify-content:center;margin-top:1.1rem}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--line);border:none;cursor:pointer;padding:0;transition:all .2s ease}
+  .dot.active{background:var(--orange);width:26px;border-radius:6px}
+  .thumbs{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+  .thumb{width:66px;height:66px;border-radius:12px;overflow:hidden;border:2px solid var(--line);cursor:pointer;padding:0;background:none}
+  .thumb.active{border-color:var(--orange)}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+
+  .head{max-width:52ch}
+  .head h2{font-size:clamp(1.8rem,4.2vw,2.5rem);margin-top:.4rem;font-weight:800}
+  .head p{color:var(--muted);margin-top:.6rem;font-size:1.05rem}
+
+  /* SERVICIOS */
+  .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:2.2rem}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.5rem;box-shadow:var(--shadow);transition:transform .16s ease,box-shadow .16s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(20,50,110,.14)}
+  .card .ic{width:48px;height:48px;border-radius:14px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;margin-bottom:1rem}
+  .card:nth-child(even) .ic{background:var(--orange-soft);color:var(--orange)}
+  .card h3{font-size:1.2rem}
+  .card p{color:var(--muted);margin-top:.4rem;font-size:.97rem}
+
+  /* MENU INTERACTIVO */
+  .menu{position:relative;background:var(--bg2);overflow:hidden}
+  .menu .watermark{position:absolute;right:-40px;top:-30px;width:min(40vw,320px);opacity:.05;filter:var(--logo-filter);pointer-events:none}
+  .tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem}
+  .tab{font-family:"Baloo 2";font-weight:700;font-size:1rem;padding:.6rem 1.2rem;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;transition:all .15s ease}
+  .tab:hover{border-color:var(--blue)}
+  .tab[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .menu-card{margin-top:1.4rem;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(1.3rem,3vw,2rem);box-shadow:var(--shadow);min-height:180px}
+  .menu-day{font-family:"Baloo 2";font-weight:800;font-size:1.5rem;color:var(--blue)}
+  .plates{display:grid;gap:1rem;grid-template-columns:1fr 1fr;margin-top:1.1rem}
+  .plate{display:flex;gap:.8rem;align-items:flex-start}
+  .plate .tagv{flex:0 0 auto;font-family:"Baloo 2";font-weight:700;font-size:.72rem;letter-spacing:.03em;text-transform:uppercase;padding:.25rem .55rem;border-radius:8px;margin-top:.15rem}
+  .plate.veg .tagv{background:var(--blue-soft);color:var(--blue)}
+  .plate.car .tagv{background:var(--orange-soft);color:var(--orange)}
+  .plate p{font-size:1rem;line-height:1.45}
+  .fade{animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .menu-note{margin-top:1.2rem;color:var(--muted);font-size:.95rem}
+
+  /* STATS */
+  .stats{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:2rem}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.4rem;text-align:center;box-shadow:var(--shadow)}
+  .stat .big{font-family:"Baloo 2";font-weight:800;font-size:2.4rem;color:var(--orange);line-height:1}
+  .stat .lbl{color:var(--muted);margin-top:.4rem;font-size:.95rem}
+
+  /* PASOS */
+  .steps{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:2.2rem}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.4rem;box-shadow:var(--shadow);position:relative}
+  .step .n{font-family:"Baloo 2";font-weight:800;font-size:1.6rem;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;margin-bottom:.8rem}
+  .step:nth-child(2) .n{background:var(--orange)}
+  .step h3{font-size:1.12rem}
+  .step p{color:var(--muted);margin-top:.35rem;font-size:.96rem}
+  .facts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
+  .fact{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.6rem 1.1rem;font-size:.93rem;font-weight:600}
+  .fact b{color:var(--blue)}
+  .alias{background:var(--blue-soft);border:1px dashed var(--blue);border-radius:14px;padding:1rem 1.2rem;margin-top:1.3rem;font-size:.97rem}
+  .alias b{font-family:"Baloo 2";color:var(--blue);font-size:1.1rem;user-select:all}
+
+  /* CONTACTO */
+  .contacto{position:relative;background:linear-gradient(155deg,var(--blue-ink),var(--blue));color:#EAF2FF;overflow:hidden}
+  .contacto .wm{position:absolute;left:-50px;bottom:-60px;width:min(40vw,300px);opacity:.1;filter:brightness(0) invert(1);pointer-events:none}
+  .contacto .eyebrow{color:#FFC9A6}
+  .contacto h2{color:#fff}
+  .cgrid{display:grid;gap:1.3rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:2rem;position:relative;z-index:2}
+  .cc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:1.4rem}
+  .cc h3{font-size:1.1rem;color:#fff;margin-bottom:.5rem}
+  .cc p{color:#DCEAFF;font-size:.97rem}
+  .cc a{color:#FFC9A6;font-weight:700;text-decoration:none}
+  .phone{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.5rem}
+  .phone .num{font-family:"Baloo 2";font-weight:700;font-size:1.3rem;color:#fff;user-select:all}
+  .copy{font-size:.8rem;font-weight:700;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;border-radius:9px;padding:.3rem .65rem;cursor:pointer}
+  .big-cta{margin-top:2rem;position:relative;z-index:2}
+
+  footer{background:var(--surface);border-top:1px solid var(--line);padding-block:2.4rem;color:var(--muted);font-size:.92rem}
+  .foot{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;justify-content:space-between;align-items:center}
+  .foot img{height:52px;filter:var(--logo-filter);opacity:.9}
+
+  @media (max-width:760px){
+    .hero .wrap{grid-template-columns:1fr;text-align:center}
+    .hero-badges,.cta-row{justify-content:center}
+    .lede{margin-inline:auto}
+    .hero-logo-wrap{order:-1}
+    .hero-logo{width:min(62%,230px)}
+    .plates{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<nav>
+  <div class="wrap nav-in">
+    <img class="navlogo" src="assets/logo.png" alt="Piccor Comida & Deli">
+    <a class="nav-cta" href="https://wa.me/542241527786" target="_blank" rel="noopener">Pedí ahora</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <img class="hero-iso" src="assets/iso.png" alt="">
+  <div class="wrap">
+    <div>
+      <h1>Si comés Piccor, <span class="o">comés rico</span>.</h1>
+      <p class="lede">Resolvemos tus comidas hace 7 años en Chascomús. Viandas frescas que cambian todos los días, panadería, pizzas y mucho más.</p>
+      <div class="cta-row">
+        <a class="btn btn-orange" href="https://wa.me/542241527786" target="_blank" rel="noopener">Pedí por WhatsApp</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/piccor.deli/" target="_blank" rel="noopener">Ver Instagram</a>
+      </div>
+      <div class="hero-badges">
+        <span class="hb">🥗 Viandas del día</span>
+        <span class="hb">🛵 Delivery y retiro</span>
+        <span class="hb">💙 +8.000 seguidores</span>
+      </div>
+    </div>
+    <div class="hero-logo-wrap">
+      <img class="hero-logo" src="assets/logo.png" alt="Logo de Piccor">
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Viandas caseras</span><span>Panadería</span><span>Pastelería</span><span>Pizzas para hornear</span><span>Congelados</span><span>Delivery</span><span>Viandas caseras</span><span>Panadería</span><span>Pastelería</span><span>Pizzas para hornear</span><span>Congelados</span><span>Delivery</span>
+  </div>
+</div>
+
+<section class="gallery" id="galeria">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Nuestros platos</div>
+      <h2>Mirá lo que cocinamos</h2>
+      <p>Comida casera, fresca y bien servida. Así se ve un plato de Piccor.</p>
+    </div>
+    <div class="stage" id="stage">
+      <button class="gnav prev" id="gprev" type="button" aria-label="Foto anterior">‹</button>
+      <button class="gnav next" id="gnext" type="button" aria-label="Foto siguiente">›</button>
+      <div class="slide active"><img src="assets/food1.jpg" alt="Sándwich grillado con ensalada y batatas"><div class="cap">Sándwich grillado con ensalada y batatas al horno</div></div>
+      <div class="slide"><img src="assets/food2.jpg" alt="Tarta casera con ensalada"><div class="cap">Tarta casera con ensalada fresca</div></div>
+      <div class="slide"><img src="assets/food3.jpg" alt="Shawarma con papas bastón"><div class="cap">Shawarma con papas bastón</div></div>
+      <div class="slide"><img src="assets/food4.jpg" alt="Relleno de carne con papas y ensalada"><div class="cap">Relleno de carne con papas y ensalada</div></div>
+      <div class="slide"><img src="assets/food5.jpg" alt="Medallones caseros con puré de calabaza"><div class="cap">Medallones caseros con puré de calabaza</div></div>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Lo que hacemos</div>
+      <h2>Rico, casero y a mano</h2>
+      <p>Todo lo que preparamos en Piccor, para comer hoy o llevarte a casa.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11h16M4 11a8 8 0 0 1 16 0M2 15h20M7 20h10"/></svg></div>
+        <h3>Viandas del día</h3>
+        <p>Dos opciones diarias —vegetariana y cárnica— que cambian según el día. Comida completa, lista para llevar.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/></svg></div>
+        <h3>Panadería y pastelería</h3>
+        <p>Pan del día, facturas, tortas y dulces. Lo recién hecho, como en casa.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3 9 12l3 9M3.5 9.5 12 12l8.5-2.5"/></svg></div>
+        <h3>Pizzas para hornear</h3>
+        <p>Listas para terminar en tu horno, con el toque casero de Piccor. Siempre tenés algo rico a mano.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v12H3zM3 7l3-4h12l3 4M12 11v4"/></svg></div>
+        <h3>Congelados</h3>
+        <p>Para resolver la comida en minutos cualquier día. Guardás y tenés Piccor siempre listo.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div>
+        <h3>Productos varios</h3>
+        <p>Almacén y delicatessen para completar tu compra en un solo lugar.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div>
+        <h3>Atención de siempre</h3>
+        <p>Más de 8.000 personas nos siguen. Nos conocés, confiás y volvés. Esa es la mejor parte.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <img class="watermark" src="assets/iso.png" alt="">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Menú de la semana</div>
+      <h2>Una vianda distinta cada día</h2>
+      <p>Tocá un día y mirá qué se come. Elegís entre la opción vegetariana y la cárnica. El menú de hoy te lo pasamos por WhatsApp.</p>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="menu-card" id="menuCard" aria-live="polite"></div>
+    <p class="menu-note">🥗 El menú cambia todos los días. ¿Querés el de hoy? Escribinos por WhatsApp.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Por qué Piccor</div>
+      <h2>Siete años resolviéndote la comida</h2>
+      <p>Empezamos para que comer rico y casero sea fácil. Hoy somos parte de la rutina de miles de familias en Chascomús.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="big">7</div><div class="lbl">años cocinando para vos</div></div>
+      <div class="stat"><div class="big">+8.000</div><div class="lbl">nos siguen en Instagram</div></div>
+      <div class="stat"><div class="big">2</div><div class="lbl">opciones de vianda por día</div></div>
+      <div class="stat"><div class="big">100%</div><div class="lbl">casero y fresco</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="menu">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Cómo pedir</div>
+      <h2>Tu pedido en tres pasos</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Escribinos</h3><p>Mandanos un WhatsApp con lo que querés. Te respondemos al toque.</p></div>
+      <div class="step"><div class="n">2</div><h3>Armamos tu pedido</h3><p>Te pasamos el menú del día, precios y coordinamos todo.</p></div>
+      <div class="step"><div class="n">3</div><h3>Recibís</h3><p>Delivery o retiro en el local, en el horario que te quede cómodo.</p></div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>Delivery</b> hasta las 14:30</div>
+      <div class="fact"><b>Retiro de viandas</b> de 12:00 a 14:30</div>
+      <div class="fact"><b>Pago</b> efectivo o transferencia</div>
+    </div>
+    <div class="alias">💳 ¿Pagás con transferencia? Nuestro alias es <b>Piccorviandas</b></div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <img class="wm" src="assets/iso.png" alt="">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Dónde estamos</div>
+      <h2>Pasá por Piccor</h2>
+    </div>
+    <div class="cgrid">
+      <div class="cc">
+        <h3>📍 El local</h3>
+        <p>San Martín 96<br>Chascomús, Buenos Aires (7130)</p>
+      </div>
+      <div class="cc">
+        <h3>💬 WhatsApp</h3>
+        <div class="phone"><span class="num" id="num">+54 2241 52-7786</span><button class="copy" id="copy" type="button">Copiar</button></div>
+        <p style="margin-top:.5rem">Pedidos y consultas, todos los días.</p>
+      </div>
+      <div class="cc">
+        <h3>📸 Instagram</h3>
+        <p>El menú del día, novedades y fotos en<br><a href="https://www.instagram.com/piccor.deli/" target="_blank" rel="noopener">@piccor.deli</a></p>
+      </div>
+    </div>
+    <div class="big-cta">
+      <a class="btn btn-orange" href="https://wa.me/542241527786" target="_blank" rel="noopener">Hacé tu pedido por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="assets/logo.png" alt="Piccor">
+    <div>Si comés Piccor, comés rico 💙 · Chascomús</div>
+  </div>
+</footer>
+
+<script>
+  var MENU=[
+    {d:"Martes",veg:"Poke bowl de croquetas de lentejas, calabaza asada, pickles y alioli de remolacha",car:"Milanesa suprema con salteado de arroz, verduras y azafrán"},
+    {d:"Miércoles",veg:"Strudel integral de brócoli, puerro y queso azul con ensalada de papa y huevo",car:"Tacos de carne braseada, repollo y mayo de albahaca con batata y zanahoria al horno"},
+    {d:"Jueves",veg:"Tarta integral de puerro, cebolla y zapallito con ensalada de papa y huevo",car:"Ribs de cerdo a la barbacoa con ensalada de hojas, crutones, zanahoria y choclo"},
+    {d:"Viernes",veg:"Salteado de fideos integrales con brócoli, cherry asado, pesto y hongos",car:"Sándwich de ternera grillado con pesto, alioli, queso y tomate, con papas bastón"}
+  ];
+  var tabs=document.getElementById('tabs'),card=document.getElementById('menuCard'),cur=0;
+  function render(i){
+    cur=i;
+    Array.prototype.forEach.call(tabs.children,function(b,j){b.setAttribute('aria-selected',j===i?'true':'false')});
+    var m=MENU[i];
+    card.innerHTML='<div class="fade"><div class="menu-day">'+m.d+'</div><div class="plates">'
+      +'<div class="plate veg"><span class="tagv">Veg</span><p>'+m.veg+'</p></div>'
+      +'<div class="plate car"><span class="tagv">Carne</span><p>'+m.car+'</p></div></div></div>';
+  }
+  MENU.forEach(function(m,i){
+    var b=document.createElement('button');
+    b.className='tab';b.type='button';b.setAttribute('role','tab');b.textContent=m.d;
+    b.addEventListener('click',function(){render(i)});
+    tabs.appendChild(b);
+  });
+  (function(){
+    var names=["lunes","martes","miercoles","jueves","viernes","sabado","domingo"];
+    var map={martes:0,miercoles:1,jueves:2,viernes:3};
+    var today;try{today=new Date().toLocaleDateString('es-AR',{weekday:'long',timeZone:'America/Argentina/Buenos_Aires'}).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}catch(e){today='';}
+    render(map[today]!==undefined?map[today]:0);
+  })();
+
+  var btn=document.getElementById('copy');
+  if(btn){btn.addEventListener('click',function(){
+    var txt='+54 2241 52-7786';
+    function done(){var o=btn.textContent;btn.textContent='¡Copiado!';setTimeout(function(){btn.textContent=o;},1400);}
+    function sel(){try{var r=document.createRange();r.selectNodeContents(document.getElementById('num'));var s=getSelection();s.removeAllRanges();s.addRange(r);done();}catch(_){}}
+    try{navigator.clipboard.writeText(txt).then(done,sel);}catch(e){sel();}
+  });}
+
+  (function(){
+    var stage=document.getElementById('stage');if(!stage)return;
+    var slides=stage.querySelectorAll('.slide');
+    var dotsBox=document.getElementById('dots'),thumbsBox=document.getElementById('thumbs');
+    var i=0,timer,n=slides.length;
+    function show(k){
+      i=(k+n)%n;
+      slides.forEach(function(s,j){s.classList.toggle('active',j===i)});
+      Array.prototype.forEach.call(dotsBox.children,function(d,j){d.classList.toggle('active',j===i)});
+      Array.prototype.forEach.call(thumbsBox.children,function(t,j){t.classList.toggle('active',j===i)});
+    }
+    function start(){stop();timer=setInterval(function(){show(i+1)},4800)}
+    function stop(){if(timer)clearInterval(timer)}
+    slides.forEach(function(s,j){
+      var d=document.createElement('button');d.className='dot'+(j===0?' active':'');d.type='button';d.setAttribute('aria-label','Ir a la foto '+(j+1));
+      d.addEventListener('click',function(){show(j);start()});dotsBox.appendChild(d);
+      var t=document.createElement('button');t.className='thumb'+(j===0?' active':'');t.type='button';
+      var ti=document.createElement('img');ti.src=s.querySelector('img').getAttribute('src');ti.alt='';t.appendChild(ti);
+      t.addEventListener('click',function(){show(j);start()});thumbsBox.appendChild(t);
+    });
+    document.getElementById('gprev').addEventListener('click',function(){show(i-1);start()});
+    document.getElementById('gnext').addEventListener('click',function(){show(i+1);start()});
+    stage.addEventListener('mouseenter',stop);stage.addEventListener('mouseleave',start);
+    start();
+  })();
+</script>
+
+</body>
+</html>
